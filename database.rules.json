@@ -1,0 +1,28 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "fruit-demo": {
+      "command": {
+        ".read": true,
+        ".write": "newData.exists() && (!data.exists() || now - data.child('at').val() >= 100)",
+        ".validate": "newData.hasChildren(['id', 'kind', 'value', 'at']) && ((newData.child('kind').val() === 'pose' && newData.child('value').isNumber() && (newData.child('value').val() === 1 || newData.child('value').val() === 2 || newData.child('value').val() === 3 || newData.child('value').val() === 4 || newData.child('value').val() === 5)) || (newData.child('kind').val() === 'fruit' && newData.child('value').isString() && newData.child('value').val().matches(/^(apple|pear|banana|plum|peach|orange|mandarin|kiwi|pineapple|mango|watermelon|grape|lemon|pomegranate|strawberry)$/)) || (newData.child('kind').val() === 'reset' && newData.child('value').val() === 0))",
+        "id": {
+          ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9-]{12,42}$/)"
+        },
+        "kind": {
+          ".validate": "newData.isString()"
+        },
+        "value": {
+          ".validate": "newData.isString() || newData.isNumber()"
+        },
+        "at": {
+          ".validate": "newData.isNumber() && newData.val() >= now - 10000 && newData.val() <= now + 1000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

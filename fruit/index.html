@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f5ee"><title>Пульт · Слайд 14</title>
+<style>
+:root{color-scheme:light;--ink:#202a3d;--teal:#176e61;--line:#dddcd2}*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:var(--ink);font:16px system-ui,sans-serif}main{max-width:620px;margin:auto;padding:20px 15px 34px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:0;font-size:27px}h2{margin:22px 0 9px;font-size:16px}.grid{display:grid;gap:7px}.poses{grid-template-columns:repeat(5,1fr)}.fruits{grid-template-columns:repeat(3,1fr)}button{min-height:54px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:inherit;font:650 15px system-ui,sans-serif;padding:7px 4px;touch-action:manipulation}button:active,button.selected{background:#e1efe8;border-color:#7fb5a5}.poses button{font-size:24px;color:var(--teal)}button small{display:block;font-size:9px;font-weight:600;line-height:1.12;color:#515c6c}.fruits svg{display:block;width:34px;height:34px;margin:auto auto 2px}.reset{min-height:38px;padding:5px 12px}.status{min-height:26px;margin-top:12px;color:#425367}.error{color:#b24852}.mode{font-size:12px;color:#536371;margin-top:6px}@media(max-width:350px){button{font-size:13px}.poses button{font-size:20px}}
+</style></head><body><main>
+<header><h1>Пульт · слайд 14</h1><button class="reset" id="reset" type="button">Сброс</button></header>
+<div class="mode" id="mode"></div><h2>Пальцы</h2><div class="grid poses" id="poses"></div>
+<h2>Фрукты</h2><div class="grid fruits" id="fruits"></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+</main><script src="../assets/link.js"></script><script src="../assets/fruit-art.js"></script>
+<script>
+const status=document.getElementById('status');
+document.getElementById('mode').textContent=FruitLink.local?'Репетиция · две вкладки одного браузера':'Firebase · управление с телефона';
+const descriptions=['Указательный','Указ. + средний','Большой + два','Без большого','Вся ладонь'];
+let pending=Promise.resolve(), ticket=0;
+function queue(button,kind,value,label){
+ const current=++ticket;
+ document.querySelectorAll('.selected').forEach(node=>node.classList.remove('selected'));
+ button.classList.add('selected');
+ status.textContent='Отправляю '+label+'…';status.classList.remove('error');
+ pending=pending.then(()=>FruitLink.send(kind,value)).then(()=>{
+  if(current===ticket)status.textContent='Отправлено · '+label;
+ },error=>{
+  if(current===ticket){status.textContent=error.message||'Нет соединения';status.classList.add('error');}
+ });
+}
+const poses=document.getElementById('poses'), fruits=document.getElementById('fruits');
+for(const [i,label] of descriptions.entries()){
+ const button=document.createElement('button');button.type='button';
+ const small=document.createElement('small');small.textContent=label;
+ button.append(String(i+1),small);button.onclick=()=>queue(button,'pose',i+1,i+1+' · '+label);poses.append(button);
+}
+for(const [id,label] of Object.entries(FruitLink.fruits)){
+ const button=document.createElement('button');button.type='button';
+ button.innerHTML='<svg viewBox="0 0 200 200" aria-hidden="true">'+FruitArt[id]+'</svg>';
+ button.append(label);button.onclick=()=>queue(button,'fruit',id,label);fruits.append(button);
+}
+const reset=document.getElementById('reset');reset.onclick=()=>queue(reset,'reset',0,'сброс');
+</script></body></html>
