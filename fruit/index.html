@@ -7,7 +7,7 @@
 <div class="mode" id="mode"></div><h2>Пальцы</h2><div class="grid poses" id="poses"></div>
 <h2>Фрукты</h2><div class="grid fruits" id="fruits"></div>
 <div id="status" class="status" role="status" aria-live="polite"></div>
-</main><script src="../assets/link.js"></script><script src="../assets/fruit-art.js?v=20261208-botanical3"></script>
+</main><script src="../assets/link.js"></script>
 <script>
 const status=document.getElementById('status');
 document.getElementById('mode').textContent=FruitLink.local?'Репетиция · две вкладки одного браузера':'Firebase · управление с телефона';
@@ -33,7 +33,7 @@ for(const [i,label] of descriptions.entries()){
 for(const [id,label] of Object.entries(FruitLink.fruits)){
  const button=document.createElement('button');button.type='button';
  const icon=document.createElement('img');icon.alt='';icon.decoding='async';icon.width=37;icon.height=37;
- icon.src=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">'+FruitArt[id]+'</svg>'],{type:'image/svg+xml'}));button.append(icon);
+ icon.src='../assets/photo/'+id+'.webp';button.append(icon);
  button.append(label);button.onclick=()=>queue(button,'fruit',id,label);fruits.append(button);
 }
 const reset=document.getElementById('reset');reset.onclick=()=>queue(reset,'reset',0,'сброс');
