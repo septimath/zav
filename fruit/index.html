@@ -33,7 +33,7 @@ for(const [i,label] of descriptions.entries()){
 for(const [id,label] of Object.entries(FruitLink.fruits)){
  const button=document.createElement('button');button.type='button';
  const icon=document.createElement('img');icon.alt='';icon.decoding='async';icon.width=37;icon.height=37;
- icon.src='../assets/photo/'+id+'.webp';button.append(icon);
+ icon.src='../assets/photo/'+id+'.webp?v=20261209-whole5';button.append(icon);
  button.append(label);button.onclick=()=>queue(button,'fruit',id,label);fruits.append(button);
 }
 const reset=document.getElementById('reset');reset.onclick=()=>queue(reset,'reset',0,'сброс');

@@ -4,7 +4,7 @@
   if(!mount)return;
   const slide=mount.closest('.slide');
   const base=new URL('photo/',document.currentScript.src);
-  const src=name=>new URL(name+'.webp',base).href;
+  const src=name=>new URL(name+'.webp?v=20261209-whole5',base).href;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const duration=n=>reduce?0:n;
   const all=Object.keys(FruitLink.fruits);
@@ -62,9 +62,10 @@
   }
   // Coordinates use the shared 560x700 hand-photo canvas. Finger overlay is cut from
   // the exact same image, so it only occludes the fruit and never adds new fingers.
-  const sizes={apple:300,pear:302,banana:302,plum:282,peach:300,orange:302,mandarin:291,kiwi:295,pineapple:313,mango:304,watermelon:305,grape:298,lemon:294,pomegranate:302,strawberry:294};
-  const fits={pineapple:[356,158],banana:[350,196],watermelon:[348,191],pear:[355,178],grape:[354,180],kiwi:[353,186]};
-  function fit(name){const [x,y]=fits[name]||[350,185];return {x:x-8,y:y+15,d:Math.round((sizes[name]||300)*1.06)};}
+  // Positions calibrated against the new five-finger grip photo.
+  // [centerX, centerY, square size] in the shared 560x700 canvas.
+  const fits={apple:[316,217,340],pear:[330,217,353],banana:[308,205,340],plum:[325,214,320],peach:[315,215,340],orange:[315,215,340],mandarin:[319,218,338],kiwi:[333,215,344],pineapple:[342,227,365],mango:[328,218,349],watermelon:[320,218,348],grape:[335,222,353],lemon:[334,216,344],pomegranate:[316,215,340],strawberry:[332,217,345]};
+  function fit(name){const [x,y,d]=fits[name]||[316,217,340];return {x,y,d};}
   function attach(name){
     const {x,y,d}=fit(name);held.src=src(name);held.style.cssText=`left:${x-d/2}px;top:${y-d/2}px;width:${d}px;height:${d}px`;held.hidden=false;front.hidden=false;fruit=name;
   }
