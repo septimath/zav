@@ -2,35 +2,26 @@
   const mount=document.getElementById('live-demo-stage');
   if(!mount)return;
   const slide=mount.closest('.slide');
-  const outline='#614744';
   mount.classList.add('fruit-demo');
   mount.innerHTML=`<svg class="fruit-demo-svg" viewBox="0 0 1920 1080" aria-hidden="true">
     <defs>
-      <linearGradient id="fruit-wrist-fade" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="white"/><stop offset=".89" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
-      </linearGradient>
-      <mask id="fruit-wrist-mask" maskUnits="userSpaceOnUse" x="-350" y="-400" width="760" height="668">
-        <rect x="-350" y="-400" width="760" height="668" fill="url(#fruit-wrist-fade)"/>
-      </mask>
-
-      <radialGradient id="fruit-skin" gradientUnits="userSpaceOnUse" cx="-38" cy="-30" r="265" gradientTransform="translate(0 -93) scale(1 1.76)">
-        <stop stop-color="#ffe0bf"/><stop offset=".46" stop-color="#edb895"/><stop offset=".76" stop-color="#d6967c"/><stop offset="1" stop-color="#ad6f65"/>
-      </radialGradient>
-      <radialGradient id="fruit-thenar" cx=".29" cy=".28" r=".78"><stop stop-color="#f6c5a4"/><stop offset=".6" stop-color="#d99a83"/><stop offset="1" stop-color="#bd7d72"/></radialGradient>
-      <linearGradient id="fruit-thumb" x1="0" x2="1" y1="0" y2=".55"><stop stop-color="#f8ceac"/><stop offset=".57" stop-color="#e5aa8e"/><stop offset="1" stop-color="#ba7b70"/></linearGradient>
-      <linearGradient id="fruit-nail" x1="0" x2="1" y1=".5" y2="0"><stop stop-color="#c88383"/><stop offset=".68" stop-color="#efbcb3"/><stop offset="1" stop-color="#f9d9ce"/></linearGradient>
-      <filter id="fruit-skin-outline" x="-18%" y="-14%" width="136%" height="128%" color-interpolation-filters="sRGB">
-        <feMorphology in="SourceAlpha" operator="dilate" radius="1.45" result="edge"/>
-        <feFlood flood-color="#654844"/>
-        <feComposite in2="edge" operator="in"/>
-        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-      <pattern id="fruit-skin-grain" width="17" height="19" patternUnits="userSpaceOnUse">
-        <circle cx="3" cy="4" r=".4" fill="#724943" opacity=".42"/>
-        <circle cx="14" cy="7" r=".45" fill="#9c5d4e" opacity=".36"/>
-        <circle cx="9" cy="14" r=".40" fill="#fff3dd" opacity=".65"/>
-        <path d="m2 15 .8-1m10 3 .9-1m-5-7 1-.9" stroke="#9d6459" stroke-width=".36" opacity=".35"/>
-      </pattern>
+      <linearGradient id="fruit-wrist-fade" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="210" y2="281"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="fruit-wrist-mask" maskUnits="userSpaceOnUse" x="-360" y="-380" width="720" height="680"><rect x="-360" y="-380" width="720" height="680" fill="#fff"/><rect x="-360" y="210" width="720" height="90" fill="url(#fruit-wrist-fade)"/><rect x="-360" y="281" width="720" height="19" fill="#000"/></mask>
+      <linearGradient id="fruit-wrist-alpha" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="213" y2="285"><stop stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+      <mask id="fruit-hand-fade" maskUnits="userSpaceOnUse" x="-360" y="-380" width="720" height="680"><rect x="-360" y="-380" width="720" height="593" fill="#fff"/><rect x="-360" y="213" width="720" height="87" fill="url(#fruit-wrist-alpha)"/></mask>
+      <linearGradient id="fruit-palm" x1="0" y1=".26" x2="1" y2=".64"><stop stop-color="#9d5847"/><stop offset=".13" stop-color="#c88a6f"/><stop offset=".34" stop-color="#f0bd99"/><stop offset=".53" stop-color="#f6cbaa"/><stop offset=".75" stop-color="#e4a98b"/><stop offset=".91" stop-color="#c4826b"/><stop offset="1" stop-color="#a66051"/></linearGradient>
+      <radialGradient id="fruit-palm-light" cx="39%" cy="28%" r="67%"><stop stop-color="#ffe4c5" stop-opacity=".85"/><stop offset=".43" stop-color="#fbd2b1" stop-opacity=".42"/><stop offset="1" stop-color="#f6b799" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fruit-thenar" cx="37%" cy="35%" r="72%"><stop stop-color="#ffe0bf"/><stop offset=".46" stop-color="#efbb98"/><stop offset=".78" stop-color="#d69679"/><stop offset="1" stop-color="#bd7d63" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fruit-hypothenar" cx="31%" cy="35%" r="72%"><stop stop-color="#ffdab6"/><stop offset=".53" stop-color="#eab293"/><stop offset="1" stop-color="#bf7964" stop-opacity="0"/></radialGradient>
+      <linearGradient id="fruit-digit" x1="0" y1=".35" x2="1" y2=".45"><stop stop-color="#ae6b56"/><stop offset=".15" stop-color="#d49779"/><stop offset=".37" stop-color="#f8caaa"/><stop offset=".55" stop-color="#ffdcbc"/><stop offset=".76" stop-color="#eab18f"/><stop offset="1" stop-color="#b87560"/></linearGradient>
+      <radialGradient id="fruit-pad" cx="38%" cy="32%" r="76%"><stop stop-color="#ffe2c4"/><stop offset=".35" stop-color="#f7c4a4"/><stop offset=".72" stop-color="#e5a487"/><stop offset="1" stop-color="#ad6755"/></radialGradient>
+      <radialGradient id="fruit-knuckle" cx="32%" cy="22%" r="79%"><stop stop-color="#ffe0bf"/><stop offset=".48" stop-color="#edb28f"/><stop offset=".82" stop-color="#d08e73"/><stop offset="1" stop-color="#ad6b58"/></radialGradient>
+      <linearGradient id="fruit-thumb" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#ffe2c3"/><stop offset=".26" stop-color="#f9c9a7"/><stop offset=".6" stop-color="#e6a98a"/><stop offset=".85" stop-color="#d18d72"/><stop offset="1" stop-color="#b4735e"/></linearGradient>
+      <radialGradient id="fruit-nail" cx="38%" cy="22%" r="80%"><stop stop-color="#ffe3dc"/><stop offset=".42" stop-color="#eebdb1"/><stop offset=".76" stop-color="#cc8d84"/><stop offset="1" stop-color="#b97470"/></radialGradient>
+      <radialGradient id="fruit-contact"><stop stop-color="#6d392e" stop-opacity=".53"/><stop offset="1" stop-color="#6d392e" stop-opacity="0"/></radialGradient>
+      <pattern id="fruit-skin-grain" width="23" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".27" fill="#8f584c" opacity=".34"/><circle cx="14" cy="5" r=".34" fill="#a96c57" opacity=".42"/><circle cx="7" cy="13" r=".25" fill="#a96c57" opacity=".45"/><circle cx="20" cy="15" r=".29" fill="#fff4dd" opacity=".6"/><path d="M4 8l.6-.7m12 3 .7-.8M10 17l.5-.8" stroke="#fff4df" stroke-width=".28" opacity=".5"/></pattern>
+      <filter id="fruit-hand-shadow" x="-20%" y="-15%" width="150%" height="145%"><feDropShadow dx="3" dy="6" stdDeviation="7" flood-color="#705146" flood-opacity=".17"/></filter>
+      <filter id="fruit-grip-shadow" x="-25%" y="-30%" width="150%" height="160%"><feDropShadow dx="2" dy="3" stdDeviation="2.5" flood-color="#512921" flood-opacity=".28"/></filter>
       <pattern id="fruit-hand-grid" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#859998" opacity=".42"/></pattern>
     </defs>
     <g class="fruit-demo-frame">
@@ -40,109 +31,151 @@
       <path d="M1170 329h132v103h-132zm479 396h104v110h-104z" fill="url(#fruit-hand-grid)"/>
       <path d="M1766 464q0 12 12 12-12 0-12 12 0-12-12-12 12 0 12-12Zm-593 292q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13Z" fill="#c9a85c"/>
     </g>
-    <g id="fruit-hand"><g mask="url(#fruit-wrist-mask)">
-      <g id="fruit-gesture">
-        <g filter="url(#fruit-skin-outline)"><g id="fruit-fingers"></g>
-          <path d="M-63 270C-63 245-60 224-67 202c-8-27-30-51-43-77-14-28-18-59-15-91 1-14 16-23 32-21 11 1 22-5 32-7 21-3 34 4 51 1 22-4 38-4 57 1 24 5 33 23 37 39 4 20 13 34 28 48 17 17 14 47 2 69-18 33-29 59-28 106Z" fill="url(#fruit-skin)"/>
-        </g>
-        <path d="M-112 88q14 26 38 38 29 16 42 47 7 19 7 46-11-48-40-69-34-25-47-62Z" fill="#b97d70" opacity=".24"/>
-        <path d="M35 179Q28 154 41 126 56 93 81 81c18 9 34 27 34 52-5 27-30 55-34 75-10-12-21-22-46-29Z" fill="url(#fruit-thenar)" opacity=".8"/>
-        <path d="M-108 57q39-23 82-21 53 0 74 21-53-16-97-10-32 7-59 10ZM-91 101q27 15 58 5 18-4 35-16-11 25-42 31-26 4-51-20Z" fill="#ffe0bf" opacity=".38"/>
-        <path d="M-107 69q35-28 78-23m-61 53q37 20 88-4 13-7 34-12m-6 8q-22 19-26 43-4 27 14 49m57-77q-15 4-23 17m-8 27q-3 12 2 19m-97 24q23 15 51 19m-29-8q19 8 38 8m-37 12q38 11 74 0" fill="none" stroke="#a56a60" stroke-width="2" stroke-linecap="round" opacity=".65"/>
-        <path d="M-113 79q13-12 24-14m-16 22 19-11m-3 44 22 8m-16-2 23 8m44 2q-3 10 1 21m64-42q8-14 22-20m-16 18q6-9 17-14m-25 63q-3 17 6 25m-51 34q18 2 37-3m-71-18q10 5 18 6" fill="none" stroke="#bd8170" stroke-width="1" stroke-linecap="round" opacity=".55"/>
-        <path d="M-49 136q19 7 31 20m35-30q-8 13-5 27m-16 77q27 3 46-3" fill="none" stroke="#ffdbb6" stroke-width="2" opacity=".55" stroke-linecap="round"/>
-        <path d="M-117 36q34-19 62-19h89q33 1 40 27l13 50 22 17q21 34-18 85l-10 66H-58l-12-61-39-73q-23-44-8-92Z" fill="url(#fruit-skin-grain)" opacity=".52"/>
+    <g id="fruit-hand" filter="url(#fruit-hand-shadow)"><g mask="url(#fruit-hand-fade)">
+      <g id="fruit-gesture"><g id="fruit-fingers"></g>
+        <g id="fruit-palm-base"></g><g id="fruit-folded"></g><g id="fruit-thumb-shape"></g>
       </g>
-      <g id="fruit-holding">
-        <path d="M-65 267c0-39 5-56-11-81-23-33-44-60-53-96-8-31-6-58 0-81 3-14 12-26 24-27 8-1 16 4 19 11 0-16 4-40 17-50 8-6 19-6 26 0 6-17 17-24 30-22 10 2 17 8 17 20 15-15 35-4 34 16-2 23-15 45-7 68 8 22 46 33 56 68 11 36-14 69-26 104-7 23-5 47-4 70Z" fill="url(#fruit-skin)" stroke="#654844" stroke-width="1.5" stroke-linejoin="round"/>
-        <path d="M-123 71q15 27 45 68 45 61 39 114h-25q2-44-13-66c-31-43-46-76-46-116Z" fill="#b47971" opacity=".37"/>
-        <path d="M-73 136q29 37 41 54m-17-18q11 19 12 24m-5 25q24 9 43 6m-42 13q32 10 62 1" fill="none" stroke="#ae7568" stroke-linecap="round" stroke-width="1.6" opacity=".70"/>
-      </g>
-      <g id="fruit-held"></g>
-      <g id="fruit-grip"></g>
-    </g></g>
-    <g id="fruit-flying"></g></svg>`;
+      <g id="fruit-held"></g><g id="fruit-grip"></g>
+    </g></g><g id="fruit-flying"></g></svg>`;
   const hand=mount.querySelector('#fruit-hand'), fingers=mount.querySelector('#fruit-fingers');
-  const gesture=mount.querySelector('#fruit-gesture'), holding=mount.querySelector('#fruit-holding');
+  const folded=mount.querySelector('#fruit-folded'), thumb=mount.querySelector('#fruit-thumb-shape');
+  const palm=mount.querySelector('#fruit-palm-base');
   const held=mount.querySelector('#fruit-held'), grip=mount.querySelector('#fruit-grip'), flying=mount.querySelector('#fruit-flying');
   const poseMap=[[1,1,1,0,1],[1,1,0,0,1],[1,1,0,0,0],[0,0,0,0,1],[0,0,0,0,0]];
-  // Pinky to index, followed by the thumb. The palm faces the audience.
+  // A single palm-facing hand; pinky, ring, middle, index, then thumb.
+  // Flexion is towards the viewer, not a sideways rotation in the image plane.
   const bones=[
-    {x:-104,y:24,length:137,width:34,angle:-.15},
-    {x:-61,y:12,length:174,width:39,angle:-.09},
-    {x:-13,y:6,length:193,width:41,angle:0},
-    {x:39,y:12,length:177,width:41,angle:.095},
-    {x:69,y:121,length:145,width:46,angle:.73}
+    {x:-102,y:22,length:118,width:35,splay:-.125},
+    {x:-59,y:9,length:160,width:42,splay:-.06},
+    {x:-9,y:2,length:178,width:46,splay:0},
+    {x:44,y:8,length:163,width:43,splay:.065}
   ];
   const state={x:1446,y:654,angle:-11,scale:1.62,grip:0,fold:[...poseMap[4]]};
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const q=n=>n.toFixed(1);
-  const round=p=>p.map(q).join(' ');
+  const q=n=>Number(n.toFixed(2));
   const mix=(a,b,t)=>a+(b-a)*t;
   const curve=t=>t*t*(3-2*t);
-  const p=(d,fill,stroke='none',w=1)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  function digit(b,c,index){
-    const thumb=index===4;
-    const base=[b.x,b.y+27];
-    const bent=[
-      b.angle+(thumb?-.48:.17)*c,
-      b.angle+(thumb?-.96:1.86)*c,
-      b.angle+(thumb?-1.83:2.91)*c
+  const p=(d,fill,stroke='none',w=1,opacity=1)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" opacity="'+opacity+'"/>';
+  const e=(x,y,rx,ry,fill,opacity=1)=>'<ellipse cx="'+q(x)+'" cy="'+q(y)+'" rx="'+q(rx)+'" ry="'+q(ry)+'" fill="'+fill+'" opacity="'+opacity+'"/>';
+  const crease=(d,opacity=.56,w=1.15)=>p(d,'none','#a36555',w,opacity);
+  const light=(d,opacity=.58,w=1.2)=>p(d,'none','#ffe2c5',w,opacity);
+  const grain=d=>p(d,'url(#fruit-skin-grain)','none',1,.67);
+  const skin=(d,fill='url(#fruit-digit)')=>p(d,fill)+grain(d);
+  const svgGroup=(x,y,angle,content)=>'<g transform="translate('+q(x)+' '+q(y)+') rotate('+q(angle)+')">'+content+'</g>';
+  const palmD='M-67 286 C-67 260 -64 235 -68 214 C-73 190 -89 170 -104 144 C-119 118 -126 89 -125 61 C-125 43 -124 26 -117 13 C-112 4 -102 4 -92 11 C-84 16 -79 13 -74 5 C-67 -6 -54 -9 -43 -3 C-32 2 -28 -1 -23 -7 C-15 -16 0 -16 10 -8 C17 -2 23 -4 30 -9 C40 -16 55 -9 63 0 C73 12 74 31 82 49 C89 66 103 83 117 105 C133 130 127 158 112 182 C98 204 91 228 91 252 L91 286Z';
+  palm.innerHTML=skin(palmD,'url(#fruit-palm)')+p(palmD,'url(#fruit-palm-light)')+
+    p('M-122 64 C-116 91 -100 122 -75 146 C-44 172 -42 202 -57 224 C-66 188 -92 169 -105 145 C-120 115 -126 92 -122 64Z','url(#fruit-hypothenar)')+
+    p('M66 51 C87 57 113 92 119 121 C125 153 97 175 85 193 C64 189 39 166 32 143 C25 112 40 77 66 51Z','url(#fruit-thenar)')+
+    p('M-105 25 C-99 8 -85 16 -73 30 C-63 7 -39 7 -27 26 C-17 1 11 2 24 24 C37 2 57 7 67 29 C45 44 14 43 -11 40 C-49 43 -79 42 -105 25Z','#ffdfb9','none',1,.19)+
+    crease('M-113 65 C-86 48 -65 40 -42 44 C-21 48 7 54 28 44',.46,1.35)+light('M-111 68 C-86 51 -65 43 -42 47 C-21 51 7 57 28 47',.52,1.1)+
+    crease('M-105 111 C-83 128 -49 126 -21 111 C-2 100 19 86 43 79',.61,1.55)+light('M-104 114 C-81 131 -49 129 -19 114 C0 103 20 89 43 82',.44,1)+
+    crease('M47 54 C26 76 17 107 21 135 C26 163 43 188 63 207',.62,1.55)+light('M50 55 C29 77 20 107 24 135 C29 162 44 185 66 205',.42,1.2)+
+    crease('M-77 132 Q-50 150 -39 181 M-20 87 Q-33 104 -35 120 M-64 61 Q-58 72 -55 83 M-3 53 Q8 64 11 73',.29,.85)+
+    crease('M78 83 Q53 103 49 127 M88 95 Q68 104 61 119 M79 157 Q66 173 68 188 M-99 129 Q-91 151 -73 164',.32,.9)+
+    crease('M-64 217 Q-31 228 2 223 M-52 230 Q-12 242 31 231 M-44 245 Q0 255 43 244 M20 218 Q48 221 76 212',.42,1.2)+
+    light('M-53 233 Q-10 245 30 234 M-40 248 Q0 258 42 247',.4,1)+
+    p('M-52 196 Q-41 223 -45 284 L-21 284 Q-27 228 -37 203Z','#fbd3b2','none',1,.15)+
+    p('M22 208 Q33 248 30 286 L40 286 Q44 244 30 210Z','#9b6b60','none',1,.13);
+  function finger(b,c,i){
+    const w=b.width/2,L=b.length;
+    // The projected proximal phalanx stays long enough to preserve its connection.
+    // The distal pad moves toward the palm and remains the same width throughout flexion.
+    const top=-L*(1-.82*curve(c));
+    const dx=Math.sin(b.splay)*L*(1-c*.77);
+    const y0=31;
+    const d='M'+q(-w*.95)+' '+y0+
+      ' C'+q(-w*1.04)+' '+q(top*.30)+' '+q(dx-w*1.02)+' '+q(top*.67)+' '+q(dx-w*.75)+' '+q(top+12)+
+      ' C'+q(dx-w*.53)+' '+q(top-3)+' '+q(dx+w*.50)+' '+q(top-4)+' '+q(dx+w*.76)+' '+q(top+12)+
+      ' C'+q(dx+w*1.01)+' '+q(top*.68)+' '+q(w*1.01)+' '+q(top*.31)+' '+q(w*.95)+' '+y0+' Z';
+    let back=skin(d);
+    const k1=top*.63,k2=top*.31;
+    const a=1-c*.76;
+    back+=light('M'+q(dx-w*.39)+' '+q(top+10)+' Q'+q(dx-w*.55)+' '+q(top*.72)+' '+q(-w*.32)+' '+q(top*.18),.64*a,1.45);
+    for(const [y,s] of [[k1,.8],[k2,1]]){
+      const kx=dx*(y/top);
+      back+=crease('M'+q(kx-w*.77)+' '+q(y)+' Q'+q(kx)+' '+q(y+4*s)+' '+q(kx+w*.74)+' '+q(y-1),.59*a,1.05);
+      back+=light('M'+q(kx-w*.63)+' '+q(y+2.6)+' Q'+q(kx)+' '+q(y+6*s)+' '+q(kx+w*.56)+' '+q(y+2),.55*a,.85);
+      back+=crease('M'+q(kx-w*.59)+' '+q(y+6)+' Q'+q(kx)+' '+q(y+8)+' '+q(kx+w*.44)+' '+q(y+5),.30*a,.75);
+    }
+    back+=p('M'+q(dx-w*.66)+' '+q(top+17)+' Q'+q(dx-w*.78)+' '+q(top+5)+' '+q(dx-w*.24)+' '+q(top+3)+' Q'+q(dx+w*.15)+' '+q(top)+' '+q(dx+w*.56)+' '+q(top+10)+' Q'+q(dx)+' '+q(top+5)+' '+q(dx-w*.66)+' '+q(top+17)+'Z','#ffe8cb','none',1,.25*a);
+    // Fine natural fingerprint arcs, confined to the fingertip.
+    for(let n=0;n<6;n++){const yy=top+13+n*2.7;back+=crease('M'+q(dx-w*.43+n*.22)+' '+q(yy)+' Q'+q(dx)+' '+q(yy-3.1)+' '+q(dx+w*.41-n*.20)+' '+q(yy+1),.16*a,.42)}
+    let front='';
+    if(c>.12){
+      const t=curve(Math.min(1,(c-.12)/.88));
+      const y1=top+Math.min(17,10+c*7),bottom=mix(top+28,49+(i===0?8:0),t);
+      const mid=(y1+bottom)*.53;
+      const fw=w*(.78+.18*t),fx=dx*.49;
+      const pad='M'+q(fx-fw*.88)+' '+q(y1)+' C'+q(fx-fw*1.10)+' '+q(mid-3)+' '+q(fx-fw*1.09)+' '+q(bottom-9)+' '+q(fx-fw*.72)+' '+q(bottom-3)+' Q'+q(fx)+' '+q(bottom+7)+' '+q(fx+fw*.72)+' '+q(bottom-3)+' C'+q(fx+fw*1.07)+' '+q(bottom-10)+' '+q(fx+fw*1.05)+' '+q(mid-4)+' '+q(fx+fw*.86)+' '+q(y1)+' Q'+q(fx)+' '+q(y1-9)+' '+q(fx-fw*.88)+' '+q(y1)+'Z';
+      let v=e(fx,bottom-5,fw*1.14,10+t*3,'url(#fruit-contact)',.46*t)+skin(pad,'url(#fruit-pad)');
+      const py=y1+(bottom-y1)*.39;
+      v+=crease('M'+q(fx-fw*.75)+' '+q(py)+' Q'+q(fx)+' '+q(py-3.5)+' '+q(fx+fw*.70)+' '+q(py+.5),.64,1.1);
+      v+=light('M'+q(fx-fw*.65)+' '+q(py+2)+' Q'+q(fx)+' '+q(py-.5)+' '+q(fx+fw*.6)+' '+q(py+2),.48,.9);
+      // A nail is seen only on the turned-over distal phalanx.
+      const nw=fw*.68,nh=Math.min(23,Math.max(9,(bottom-y1)*.39)),ny=bottom-nh-3;
+      const nail='M'+q(fx-nw)+' '+q(ny+4)+' Q'+q(fx-nw*.75)+' '+q(ny-3)+' '+q(fx)+' '+q(ny-3)+' Q'+q(fx+nw*.79)+' '+q(ny-3)+' '+q(fx+nw)+' '+q(ny+4)+' L'+q(fx+nw*.88)+' '+q(bottom-7)+' Q'+q(fx)+' '+q(bottom-1)+' '+q(fx-nw*.88)+' '+q(bottom-7)+'Z';
+      v+=p(nail,'url(#fruit-nail)','#b17c6d',.56,.94)+light('M'+q(fx-nw*.68)+' '+q(bottom-8)+' Q'+q(fx)+' '+q(bottom-3)+' '+q(fx+nw*.68)+' '+q(bottom-8),.9,1.4)+light('M'+q(fx-nw*.65)+' '+q(ny+4)+' Q'+q(fx-nw*.7)+' '+q(ny+9)+' '+q(fx-nw*.5)+' '+q(bottom-9),.48,.65);
+      front='<g opacity="'+q(t)+'">'+v+'</g>';
+    }
+    return [svgGroup(b.x,b.y,0,back),svgGroup(b.x,b.y,0,front)];
+  }
+  // The thumb is part of the thenar eminence, with a continuous web and
+  // a separate distal joint. Interpolate corresponding Bézier control points.
+  const thumbOpen=[76,145, 83,112,86,87,104,61, 119,39,132,17,144,8, 155,-1,167,2,170,13, 174,25,159,44,148,60, 137,77,133,98,124,121, 113,146,101,161,88,174, 76,176,69,166,76,145];
+  const thumbClosed=[76,145, 82,120,89,101,78,83, 67,68,43,58,25,56, 13,54,4,62,7,73, 10,85,27,89,42,96, 59,105,66,119,67,140, 67,156,78,169,88,174, 76,176,69,166,76,145];
+  function makeThumb(c){
+    const t=curve(c),v=thumbOpen.map((a,i)=>q(mix(a,thumbClosed[i],t)));
+    const d='M'+v.slice(0,2).join(' ')+' '+Array.from({length:7},(_,i)=>'C'+v.slice(2+6*i,8+6*i).join(' ')).join(' ')+'Z';
+    let s=skin(d,'url(#fruit-thumb)');
+    const a=mix(138,24,t),b=mix(56,83,t);
+    s+=crease('M'+q(a-9)+' '+q(b-3)+' Q'+q(a+1)+' '+q(b+1)+' '+q(a+9)+' '+q(b+8),.56,1.15)+light('M'+q(a-8)+' '+q(b-1)+' Q'+q(a+1)+' '+q(b+3)+' '+q(a+8)+' '+q(b+10),.5,.9);
+    s+=crease('M76 146 Q81 127 86 121',.42,1.05)+light('M78 145 Q85 128 89 122',.42,.85);
+    if(c>.22){let nt=curve((c-.22)/.78);s+='<g opacity="'+q(nt)+'" transform="translate('+q(mix(154,18,t))+' '+q(mix(20,68,t))+') rotate('+q(mix(34,-72,t))+')">'+p('M-9 -10 Q0 -15 9 -10 L10 8 Q0 13 -10 8Z','url(#fruit-nail)','#ae766c',.68)+light('M-7 7 Q0 10 7 7',.92,1.35)+'</g>'}
+    return s;
+  }
+  function gripOverlay(amount,name){
+    if(amount<=0)return '';
+    const fit=fruitFit[name]||[1.4,0,0,0],lean=fit[3];
+    // These visible distal pads overlap their continuous proximal fingers,
+    // emerging from the left silhouette; the thumb is rooted in the palm.
+    const narrow=['banana','lemon','watermelon'].includes(name);
+    const l=narrow?10:0;
+    const right=narrow?-8:0;
+    let s='<g opacity="'+q(amount)+'" filter="url(#fruit-grip-shadow)">';
+    const pads=[
+      {x:-117+l,y:23,w:35,h:57,a:39},
+      {x:-112+l,y:56,w:38,h:59,a:49},
+      {x:-103+l,y:90,w:37,h:54,a:53},
+      {x:-87+l,y:122,w:32,h:42,a:56}
     ];
-    const lengths=(thumb?[.46,.29,.25]:[.43,.32,.25]).map((value,j)=>b.length*value*(1-c*(thumb?.15:[.25,.35,.33][j])));
-    const points=[base];
-    bent.forEach((a,i)=>{const prev=points[i];points.push([prev[0]+Math.sin(a)*lengths[i],prev[1]-Math.cos(a)*lengths[i]]);});
-    const rs=[.54,.51,.44,.38].map(r=>r*b.width);
-    const side=sign=>points.map((pt,i)=>{
-      const a=i===0?bent[0]:i===3?bent[2]:(bent[i-1]+bent[i])/2;
-      return [pt[0]+sign*Math.cos(a)*rs[i],pt[1]+sign*Math.sin(a)*rs[i]];
-    });
-    const l=side(-1),r=side(1);
-    const a=bent[2];
-    const cap=pt=>[pt[0]+Math.sin(a)*rs[3]*1.19,pt[1]-Math.cos(a)*rs[3]*1.19];
-    const midpoint=(a,b)=>a.map((x,i)=>(x+b[i])/2);
-    const d=`M${round(l[0])} Q${round(l[1])} ${round(midpoint(l[1],l[2]))} Q${round(l[2])} ${round(l[3])} C${round(cap(l[3]))} ${round(cap(r[3]))} ${round(r[3])} Q${round(r[2])} ${round(midpoint(r[2],r[1]))} Q${round(r[1])} ${round(r[0])}Z`;
-    let markup=p(d,'url(#fruit-skin)')+p(d,'url(#fruit-skin-grain)');
-    markup+=p(`M${round(midpoint(l[1],points[1]))} Q${round(midpoint(l[2],points[2]))} ${round(midpoint(l[3],points[3]))}`,'none','#fbd5b4',1.65);
-    for(let j=1;j<3;j++){
-      const left=midpoint(l[j],points[j]),right=midpoint(r[j],points[j]),pt=points[j];
-      markup+=p(`M${round(left)} Q${q(pt[0])} ${q(pt[1]+3)} ${round(right)}`,'none','#ad786b',1.3);
+    for(const [i,b] of pads.entries()){
+      const w=b.w/2,h=b.h;
+      const d='M'+q(-w)+' 20 C'+q(-w-3)+' 4 '+q(-w-2)+' '+q(-h*.60)+' '+q(-w*.75)+' '+q(-h+9)+' Q0 '+q(-h-5)+' '+q(w*.76)+' '+q(-h+9)+' C'+q(w+3)+' '+q(-h*.58)+' '+q(w+1)+' 4 '+q(w)+' 20 Q0 31 '+q(-w)+' 20Z';
+      let detail=skin(d,'url(#fruit-pad)')+crease('M'+q(-w*.76)+' -4 Q0 -9 '+q(w*.71)+' -3',.48,.95)+light('M'+q(-w*.64)+' -2 Q0 -6 '+q(w*.62)+' 0',.5,.8);
+      for(let j=0;j<5;j++)detail+=crease('M'+q(-w*.46+j*.15)+' '+q(-h+16+j*2.5)+' Q0 '+q(-h+12+j*2.5)+' '+q(w*.44-j*.15)+' '+q(-h+16+j*2.5),.18,.4);
+      s+=svgGroup(b.x,b.y,b.a,detail);
     }
-    if(c>.58){
-      const center=points[3];
-      markup+=`<ellipse cx="${q(center[0])}" cy="${q(center[1])}" rx="${q(b.width*.23)}" ry="${q(b.width*.15)}" fill="#f1c5a5" transform="rotate(${a*180/Math.PI} ${q(center[0])} ${q(center[1])})"/>`;
-    }
-    return markup;
+    const tx=right+lean;
+    const gd='M79 180 C94 166 105 145 113 125 C123 100 113 82 97 67 C82 53 62 38 47 36 C33 34 25 43 28 55 C30 66 43 75 56 85 C70 97 77 110 74 130 C70 146 67 162 79 180Z';
+    let th=skin(gd,'url(#fruit-thumb)')+p('M34 42 C41 36 49 37 58 44 L52 59 C42 63 33 55 34 42Z','url(#fruit-nail)','#ad7569',.7)+light('M36 44 Q43 39 52 43',.8,.85)+crease('M59 72 Q72 69 83 77 M63 78 Q73 76 82 82 M85 105 Q96 110 101 119 M80 148 Q84 154 86 157',.51,1.02)+light('M60 74 Q73 72 82 79 M86 107 Q97 112 100 121',.47,.85);
+    s+=svgGroup(tx,0,0,th);
+    return s+'</g>';
   }
   let paintedFold=null, paintedGrip=-1, paintedFruit=null;
   function render(){
-    hand.setAttribute('transform',`translate(${q(state.x)} ${q(state.y)}) rotate(${q(state.angle)}) scale(${state.scale})`);
-    const opacity=state.grip;
-    const fold=state.fold.map(q).join(',');
-    if(opacity<1 && fold!==paintedFold){
-      fingers.innerHTML=bones.map((bone,i)=>digit(bone,state.fold[i],i)).join('');
-      paintedFold=fold;
+    hand.setAttribute('transform','translate('+q(state.x)+' '+q(state.y)+') rotate('+q(state.angle)+') scale('+state.scale+')');
+    const key=state.fold.map(q).join(',');
+    if(key!==paintedFold){
+      const pieces=bones.map((b,i)=>finger(b,state.fold[i],i));
+      fingers.innerHTML=pieces.map(p=>p[0]).join('');
+      folded.innerHTML=pieces.map(p=>p[1]).join('');
+      thumb.innerHTML=makeThumb(state.fold[4]);
+      paintedFold=key;
     }
-    if(opacity===paintedGrip&&graspName===paintedFruit)return;
-    paintedGrip=opacity;paintedFruit=graspName;
-    gesture.setAttribute('opacity',1-opacity);
-    holding.setAttribute('opacity',opacity);
-    // The pads merge into the outer edge of the cupped palm.
-    const fit=fruitFit[graspName]||[1.27,0,8,0];
-    const lean=fit[3];
-
-    // Finger pads are drawn in front of the fruit, with the palm and extended part behind it.
-    grip.innerHTML=opacity>0?`<g opacity="${opacity}">
-      <path d="M-128 85q-8-21-3-39 4-12 15-16l42-9q12-2 17 6 4 9-6 16l-26 13-10 24q-12 17-29 5Z" fill="url(#fruit-thumb)"/>
-      <path d="M-131 48q4-13 15-18l42-9q12-2 17 6 4 9-6 16l-26 13-10 24" fill="none" stroke="${outline}" stroke-width="1.65" stroke-linecap="round"/>
-      <path d="M-125 83q14 9 23-2m-18-10q8 1 13 5m-10-15q9-3 16 0m10-25 15-5" fill="none" stroke="#9d625b" stroke-width="1.15" stroke-linecap="round" opacity=".75"/>
-      <g transform="translate(${lean} 0)">
-        <path d="M83 183q16-26 26-48 12-32-9-54-8-9-26-17L49 51q-12-6-19 0-8 7-4 15 3 7 13 12l30 23q13 11 7 28l-8 28q-2 15 15 26Z" fill="url(#fruit-thumb)"/>
-        <path d="M95 158q8-13 14-23 12-32-9-54-8-9-26-17L49 51q-12-6-19 0-8 7-4 15 3 7 13 12l30 23q13 11 7 28l-8 28" fill="none" stroke="${outline}" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M33 55q9-6 20 1l-1 12q-9 5-18-1-5-5-1-12Z" fill="url(#fruit-nail)" stroke="#a66e67" stroke-width=".9"/>
-        <path d="M35 56q4-3 11-1m15 18q8-2 15 1m-10 5 12 1m-1 17q9-3 15 1m3 12q7 6 8 14" fill="none" stroke="#9e655d" stroke-width="1.25" stroke-linecap="round" opacity=".7"/>
-      </g>
-      </g>`:'';
+    if(state.grip===paintedGrip&&graspName===paintedFruit)return;
+    paintedGrip=state.grip;paintedFruit=graspName;
+    thumb.setAttribute('opacity',q(1-state.grip));
+    grip.innerHTML=gripOverlay(state.grip,graspName);
   }
   const animate=(ms,paint)=>new Promise(resolve=>{
     let start;
@@ -179,13 +212,15 @@
   function attach(name) {
     const [size,x,y]=fruitFit[name];
     graspName=name;
-    held.innerHTML=`<g transform="translate(${x} ${y+26}) scale(${size}) translate(-100 -100)">${drawFruit(name)}</g>`;
+    held.innerHTML=`<g transform="translate(${x} ${y+17}) scale(${size*1.065}) translate(-100 -100)">${drawFruit(name)}</g>`;
   }
   async function toss() {
     const current=fruit;
     if(!current)return;
     await move({x:1510,y:660,angle:8},220);
-    const launch={x:1519,y:666};
+    const [size,localX,localY]=fruitFit[current];
+    const a=state.angle*Math.PI/180, lx=localX*state.scale,ly=(localY+17)*state.scale;
+    const launch={x:state.x+lx*Math.cos(a)-ly*Math.sin(a),y:state.y+lx*Math.sin(a)+ly*Math.cos(a),angle:state.angle,scale:size*1.065*state.scale};
     held.innerHTML='';fruit=null;
     flying.innerHTML=drawFruit(current);
     await Promise.all([
@@ -193,7 +228,7 @@
       animate(980,t=>{
         const x=mix(launch.x,-200,t);
         const y=mix(launch.y,450,t)-Math.sin(t*Math.PI)*250;
-        flying.setAttribute('transform',`translate(${x} ${y}) rotate(${-140*t}) scale(${mix(1.83,1.2,t)}) translate(-100 -100)`);
+        flying.setAttribute('transform',`translate(${x} ${y}) rotate(${mix(launch.angle,-140,t)}) scale(${mix(launch.scale,1.2,t)}) translate(-100 -100)`);
       })
     ]);
     flying.innerHTML='';
